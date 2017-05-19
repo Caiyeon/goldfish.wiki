@@ -13,7 +13,7 @@ There are two types of configurations to goldfish.
 * `cert_file`: the certificate for the goldfish web server to use to run in https
 * `key_file`: the private key for the matching certificate
 * `vault_addr`: self-explanatory
-* `vault_token`: the wrapping token for the generated secret_id from approle [See Here](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#deployment)
+* `vault_token`: the wrapping token for the generated secret_id from approle [See Here](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#generating-a-secretid-from-approle)
 * `approle_path`: the approle path in which vault will use to login
   * If you didn't mount approle at some funky location, this can be left empty, and it will default to `auth/approle/login`
 * `role_id`: the role_id for approle. I would highly recommend leaving as `goldfish` to avoid confusion
