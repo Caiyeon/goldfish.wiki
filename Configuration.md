@@ -4,6 +4,7 @@ There are two types of configurations to goldfish.
 1. Deploy-time configurations (NOT changeable after launching goldfish)
 2. Run-time configurations (hot-reloaded every minute from a specific vault generic endpoint)
    * Set by arg `config_path` when launching the server
+   * As of v0.2.3, goldfish policy needs write access to this path
 
 ## Deploy-time configurations
 
