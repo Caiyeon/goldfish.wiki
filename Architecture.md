@@ -12,6 +12,7 @@ Goldfish implements 3 packages:
 * `main`: this is where `server.go` lives. API endpoints are declared here
 * `handlers`: this package defines the handler functions that the API endpoints are directed to
 * `vault`: this package connects handler functions to vault specific actions
+* `slack`: if `SlackWebhook` is configured in `config_path`, policy change request IDs will be sent using this pacakge
 
 ## Authentication Pipeline
 
