@@ -34,6 +34,8 @@ See the online demo for examples of these settings. Some are optional.
 * `UserTransitKey`: the key in TransitBackend used by Transit page. 
   * Individual users must be granted access to this in order to use the tool.
 * `BulletinPath`: the vault generic backend path that stores bulletins to be displayed. Check the demo for an example
+* `LastUpdated`: when goldfish loads configuration without error, it will try to update this with a timestamp
+  * Because this can be overwritten by other operators, it should not be considered a source of truth - it's only a feedback as to whether your configuration was well formed or not
 
 #### Slack integration [optional]
 * `SlackWebhook`: if a well-formed slack incoming webhook is placed here, new policy change requests will trigger the change ID to be sent to a specified channel. No secret details from the policy will be sent this way.
