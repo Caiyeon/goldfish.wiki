@@ -23,7 +23,10 @@ There are two types of configurations to goldfish.
 ## Run-time configurations
 
 Goldfish will read the provided `config_path` every minute, and if the changes are well-formed, goldfish will hot-reload the settings.
-See the online demo for examples of the following:
+
+See the online demo for examples of these settings. Some are optional.
+
+#### Basic
 * `DefaultSecretPath`: the path that is loaded by default on Secrets page
 * `TransitBackend`: the transit backend that goldfish will use for encryption/decryption
 * `ServerTransitKey`: the key in TransitBackend used to encrypt/decrypt user credentials. 
@@ -31,5 +34,10 @@ See the online demo for examples of the following:
 * `UserTransitKey`: the key in TransitBackend used by Transit page. 
   * Individual users must be granted access to this in order to use the tool.
 * `BulletinPath`: the vault generic backend path that stores bulletins to be displayed. Check the demo for an example
+
+#### Slack integration [optional]
 * `SlackWebhook`: if a well-formed slack incoming webhook is placed here, new policy change requests will trigger the change ID to be sent to a specified channel. No secret details from the policy will be sent this way.
 * `SlackChannel`: a singular channel or user to notify. E.g. `@tonyc` or `#teamA`
+
+#### GitHub integration [optional]
+Soon<sup>tm</sup>
