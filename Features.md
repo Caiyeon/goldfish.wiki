@@ -1,10 +1,11 @@
 ## Features
 
-1. Searching all tokens for a particular policy or display name
-2. Searching all policies for a substring or regex match
-3. Submitting a policy change request
-   * Approving a policy change request
-4. Terraform vault according to a github commit
+1. [Searching all tokens for a particular policy or display name](https://github.com/Caiyeon/goldfish/wiki/Features#searching-tokens)
+2. [Searching all policies for a substring or regex match](https://github.com/Caiyeon/goldfish/wiki/Features#searching-policies)
+3. [Submitting a policy change request](https://github.com/Caiyeon/goldfish/wiki/Features#policy-change-requests)
+   * [Slack integration](https://github.com/Caiyeon/goldfish/wiki/Features#slack-integration)
+   * [Approving a policy change request](https://github.com/Caiyeon/goldfish/wiki/Features#approving-a-policy-change-request)
+4. [Change vault policies according to a github commit](https://github.com/Caiyeon/goldfish/wiki/Features#request-policy-change-by-github-commit)
 
 
 
