@@ -42,4 +42,14 @@ See the online demo for examples of these settings. Some are optional.
 * `SlackChannel`: a singular channel or user to notify. E.g. `@tonyc` or `#teamA`
 
 #### GitHub integration [optional]
-Soon<sup>tm</sup>
+* `GithubAccessToken`: for security reasons, either lock down the goldfish config path or create a technical github user with no write privileges to generate this access token. At minimum, this access token should be able to read the repo.
+* `GithubRepoOwner`: this is either the account name or the org name in which the repo is under
+  * E.g. `caiyeon`
+* `GithubRepo`: self-explanatory
+  * E.g. `goldfish`
+* `GithubPoliciesPath`: path in the repo in which the `.hcl` files reside. 
+  * E.g. on goldfish repo, this would be `vagrant/policies`. 
+  * Only `.hcl` files will be scanned. Currently `.json` policy files are not supported. 
+  * Overwriting default policy by having a `default.hcl` file is supported. However, if a file is called `root.hcl`, it will be ignored. _Why would you ever do that??_
+
+Note: Currently, `GithubCurrentCommit` and `GithubTargetBranch` are not used. They are draft properties for a branch and timeline restriction, which is not yet implemented. Right now, it is entirely up to unseal admins to check that the hash matches the correct branch, which they should anyway.
