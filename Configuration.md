@@ -14,6 +14,7 @@ There are two types of configurations to goldfish.
 * `cert_file`: the certificate for the goldfish web server to use to run in https
 * `key_file`: the private key for the matching certificate
 * `vault_addr`: self-explanatory
+* `tls_skip_verify`: if you have a self-signed vault, you can set this to true. But if you do have vault, please properly integrate certificates, and don't set this to true.
 * `vault_token`: the wrapping token for the generated secret_id from approle [See Here](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#generating-a-secretid-from-approle)
 * `approle_path`: the approle path in which vault will use to login
   * If you didn't mount approle at some funky location, this can be left empty, and it will default to `auth/approle/login`
