@@ -27,7 +27,7 @@ Goldfish implements 3 packages:
 
 ## Authentication Pipeline
 
-1. User logs in with his token (or userpass, GitHub, etc.)
+1. User logs in with his token (userpass, GitHub, and LDAP are also supported)
 2. Goldfish takes user's token, checks to see if it is valid
    * `valid` = user is able to lookup-self (included in default policy)
 3. If user token is valid, goldfish encrypts user token with transit key
