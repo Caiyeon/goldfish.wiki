@@ -49,7 +49,7 @@ sudo swapoff -a
 # IMPORTANT: don't forget to also disable ssh access!
 
 # download executable and public.zip of desired release version
-GOLDFISH_VERSION=v0.3.0
+GOLDFISH_VERSION=v0.3.3
 curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
 curl -L -o public.zip https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/public.zip
 unzip public.zip
