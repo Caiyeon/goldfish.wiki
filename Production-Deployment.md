@@ -8,7 +8,7 @@ Steps:
    * Just like vault, the host machine's swap should be disabled
    * All ssh access should be disabled. Upgrades and fixes can be done by redeploying goldfish
 
-* [Deploying pre v0.4.0 versions]
+* [Deploying v0.3.3 or prior versions](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#deploying-v033-or-prior)
 
 ---
 
@@ -69,7 +69,7 @@ listener "tcp" {
 vault {
   address       = "vault.com:8200"
 }
-EOF >>
+EOF
 
 # launch the server (detached from shell by nohup) [Optional: write as systemd service]
 # $VAULT_TOKEN is the wrapped token from step 2
