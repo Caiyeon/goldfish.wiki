@@ -1,0 +1,28 @@
+## FAQs
+Feel free to ask questions as an issue. Frequently asked questions will be copied here.
+
+---
+#### How to contribute
+Q: How can I contribute to this project?
+
+A: There are many ways in which you can contribute:
+1. Contribute to core project: fork the repo, make a change, submit pull request. If you have doubts on whether your change is desirable (big changes in particular), open an issue first.
+2. Suggest a vault workflow that is painfully manual at the moment. Goldfish exists to make vault management easier, so feel free to open an issue to ask if a particular workflow should be in scope.
+3. Spread the word! Why not help your colleagues save time too?
+
+---
+#### Config system
+Q: Why does the config system change so often? It's a hassle changing the deployment script every update!
+
+A: Goldfish receives over 100 commits a month, and is simply changing really fast. I apologize for the frequent changes, but I do consider you (the user) before I make a change to the deployment workflow. I only make changes to that workflow when I believe it will be worth the trouble, and will save everyone time in the long-run.
+
+---
+#### Vault token
+Q: Why does the secret ID have to be wrapped every time? If it's made constant with a higher use limit, the deployment would be easier!
+A: The app (goldfish) unwrapping the secret ID is referred to "pull mode" of AppRole, and is [highly recommended by HashiCorp](https://www.vaultproject.io/docs/auth/approle.html). Setting a secret ID to the app without wrapping (push mode) is deprecated.
+
+---
+#### Broken!
+Q: XYZ is broken!
+
+A: Open an issue. I do work on this in my own time, so I can't guarantee any hard deadlines. But I should be able to tell you at least why it's broken, and perhaps a determined individual can submit a fix if I can't find the time.
