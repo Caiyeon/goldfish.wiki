@@ -59,7 +59,7 @@ curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDF
 curl -L -o public.zip https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/public.zip
 unzip public.zip
 
-# provision a deployment config file (see repo vagrant/config.hcl for full set of configs)
+# provision a deployment config file (see repo config/sample.hcl for a full list)
 cat <<EOF > config.hcl
 listener "tcp" {
   address       = "goldfish.com"
