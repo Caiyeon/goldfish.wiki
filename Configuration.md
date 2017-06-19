@@ -1,8 +1,8 @@
 # Configuration
 
 There are two types of configurations to goldfish.
-1. Deploy-time configurations
-2. Run-time configurations (hot-reloaded every minute from a specific vault generic endpoint)
+1. [Deploy-time configurations](https://github.com/Caiyeon/goldfish/wiki/Configuration#deploy-time-configurations)
+2. [Run-time configurations](https://github.com/Caiyeon/goldfish/wiki/Configuration#run-time-configurations)
 
 ## Deploy-time configurations
 **These settings are not changeable after launch**
