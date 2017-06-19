@@ -1,33 +1,30 @@
 # Configuration
 
 There are two types of configurations to goldfish.
-1. Deploy-time configurations (NOT changeable after launching goldfish)
+1. Deploy-time configurations
 2. Run-time configurations (hot-reloaded every minute from a specific vault generic endpoint)
-   * Set by arg `config_path` when launching the server
-   * As of v0.2.3, goldfish policy needs write access to this path
 
 ## Deploy-time configurations
+**These settings are not changeable after launch**
 
-* `dev`: if set to true, goldfish will listen from localhost only, will not enforce https, and ignore many deploy-time settings in favor of a default value
-* `goldfish_addr`: the listening address & port of goldfish.
-  * If you're deploying for production, this should just be the https port ":443"
-* `cert_file`: the certificate for the goldfish web server to use to run in https
-* `key_file`: the private key for the matching certificate
-* `vault_addr`: self-explanatory
-* `tls_skip_verify`: if you have a self-signed vault, you can set this to true. But if you do have vault, please properly integrate certificates, and don't set this to true.
-* `vault_token`: the wrapping token for the generated secret_id from approle [See Here](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#generating-a-secretid-from-approle)
-* `approle_path`: the approle path in which vault will use to login
-  * If you didn't mount approle at some funky location, this can be left empty, and it will default to `auth/approle/login`
-* `role_id`: the role_id for approle. I would highly recommend leaving as `goldfish` to avoid confusion
-* `config_path`: a generic backend endpoint where values will be read every minute and hot-reloaded
+#### Dev
+* `-dev`: goldfish will launch a local dev vault instance, and then bootstrap to it
+  * This is the only command you'll need for a consistent development environment 
+
+#### Prod
+* `-config`: path to the config file. [See this sample config for details](https://github.com/Caiyeon/goldfish/blob/master/config/sample.hcl)
+* `-token`: a wrapped approle secret ID. 
+  * See deployment instructions for how to obtain this from vault 
+  * Why must this be wrapped? See FAQ. 
+
+
 
 ## Run-time configurations
-
-Goldfish will read the provided `config_path` every minute, and if the changes are well-formed, goldfish will hot-reload the settings.
+**Goldfish will read these settings every minute** from the `runtime_config` deployment config. If well-formed, goldfish will hot-reload the settings, and write back `Last Updated` field**
 
 See the online demo for examples of these settings. Some are optional.
 
-#### Basic
+#### Basic [required]
 * `DefaultSecretPath`: the path that is loaded by default on Secrets page
 * `TransitBackend`: the transit backend that goldfish will use for encryption/decryption
 * `ServerTransitKey`: the key in TransitBackend used to encrypt/decrypt user credentials. 
