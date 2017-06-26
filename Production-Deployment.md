@@ -67,7 +67,7 @@ listener "tcp" {
   tls_key_file  = "path/to/key"
 }
 vault {
-  address       = "vault.com:8200"
+  address       = "https://vault.com:8200"
 }
 EOF
 
