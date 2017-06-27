@@ -8,8 +8,6 @@ Steps:
    * Just like vault, the host machine's swap should be disabled
    * All ssh access should be disabled. Upgrades and fixes can be done by redeploying goldfish
 
-* [Deploying v0.3.3 or prior versions](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#deploying-v033-or-prior)
-
 ---
 
 ### 1. Prepare vault (only needs to be done once)
@@ -98,28 +96,6 @@ npm run build
 
 # static files are generated in goldfish/public
 zip -r -X public.zip ../public
-```
-
----
-
-## Deploying v0.3.3 or prior
-```bash
-# on the host, disable swap for security
-sudo swapoff -a
-# IMPORTANT: don't forget to also disable ssh access!
-
-# download executable and public.zip of desired release version
-GOLDFISH_VERSION=v0.3.3
-curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
-curl -L -o public.zip https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/public.zip
-unzip public.zip
-
-# launch the server (detached from shell by nohup)
-nohup sudo ./goldfish \
--goldfish_addr ":443" -cert_file /path/to/certificate.crt -key_file /path/to/privatekey.pem \
--vault_addr $VAULT_ADDR -vault_token $VAULT_TOKEN \
--approle_path auth/approle/login -role_id goldfish \
--config_path secret/goldfish &
 ```
 
 ---
