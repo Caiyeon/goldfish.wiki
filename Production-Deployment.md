@@ -55,7 +55,7 @@ curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDF
 # provision a deployment config file (see repo config/sample.hcl for a full list of params)
 cat <<EOF > config.hcl
 listener "tcp" {
-  address       = ":443" # listen on default https port
+  address       = ":443"         # listen on default https port
   tls_cert_file = "path/to/cert"
   tls_key_file  = "path/to/key"
 }
