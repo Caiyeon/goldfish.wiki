@@ -3,7 +3,7 @@
 Steps:
 1. [Prepare vault](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#1-prepare-vault-only-needs-to-be-done-once) (only needs to be done once)
 2. [Generate a **wrapped** SecretID from AppRole](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#2-generating-a-secretid-from-approle-needed-for-every-redeployment)
-3. [Download release versions of goldfish to a host machine, and deploy](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#3-deploy-release-version)
+3. [Download goldfish binary to a host machine, and launch](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#3-deploy-release-version)
 
 ---
 
@@ -70,7 +70,7 @@ nohup sudo ./goldfish -config=config.hcl -token=$VAULT_TOKEN
 ```
 
 ---
-### Deprecated: Deploy release version v0.4.0 or v0.4.1
+### Deploy older release versions: v0.4.0 or v0.4.1
 
 ```bash
 # on the host, disable swap for security
