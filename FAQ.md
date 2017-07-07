@@ -9,6 +9,7 @@ A: There are many ways in which you can contribute:
 1. Contribute to core project: fork the repo, make a change, submit pull request. If you have doubts on whether your change is desirable (big changes in particular), open an issue first.
 2. Suggest a vault workflow that is painfully manual at the moment. Goldfish exists to make vault management easier, so feel free to open an issue to ask if a particular workflow should be in scope.
 3. Spread the word! Why not help your colleagues save time too?
+4. Buy me a coffee! ☕️ 
 
 ---
 #### Config system
@@ -32,3 +33,9 @@ A: Open an issue. I do work on this in my own time, so I can't guarantee any har
 Q: Why did you remove CSRF protection?
 
 A: CSRF protection is only useful if there are cookies involved. As of v0.5.0, goldfish uses entirely token-based authentication, and therefore does not need CSRF protection. The only way for the token-based auth to be compromised is if anyone else has access to the transit key, **AND** localStorage is somehow stolen. If you are using an insecure browser, that's outside of goldfish's security model. There's a reason why IE is not supported.
+
+---
+#### Approle
+Q: Why is the recommended goldfish approle setup periodic rather than ttl-limited?
+
+A: If the approle is setup with a ttl or max_ttl, generated tokens will eventually expire (even if it is continuously renewed). If you want your goldfish deployment to stay up for more than 31 days, I would suggest a periodic token. Goldfish will attempt to renew its token every hour, and a periodic token would mean the token will stay alive for as long as goldfish is alive to renew it.
