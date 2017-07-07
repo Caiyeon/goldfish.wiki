@@ -26,3 +26,9 @@ A: The app (goldfish) unwrapping the secret ID is referred to "pull mode" of App
 Q: XYZ is broken!
 
 A: Open an issue. I do work on this in my own time, so I can't guarantee any hard deadlines. But I should be able to tell you at least why it's broken, and perhaps a determined individual can submit a fix if I can't find the time.
+
+---
+#### Security
+Q: Why did you remove CSRF protection?
+
+A: CSRF protection is only useful if there are cookies involved. As of v0.5.0, goldfish uses entirely token-based authentication, and therefore does not need CSRF protection. The only way for the token-based auth to be compromised is if anyone else has access to the transit key, **AND** localStorage is somehow stolen. If you are using an insecure browser, that's outside of goldfish's security model. There's a reason why IE is not supported.
