@@ -1,17 +1,15 @@
 # Deployment
-Deploying goldfish for production takes only a couple of minutes
 
 Steps:
 1. [Prepare vault](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#1-prepare-vault-only-needs-to-be-done-once) (only needs to be done once)
 2. [Generate a **wrapped** SecretID from AppRole](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#2-generating-a-secretid-from-approle-needed-for-every-redeployment)
 3. [Download release versions of goldfish to a host machine, and deploy](https://github.com/Caiyeon/goldfish/wiki/Production-Deployment#3-deploy-release-version)
-   * Just like vault, the host machine's swap should be disabled
-   * All ssh access should be disabled. Upgrades and fixes can be done by redeploying goldfish
 
 ---
 
 ### 1. Prepare vault (only needs to be done once)
 
+**As of v0.5.0, goldfish approle is recommended to be set periodic. See here for why**
 ```bash
 # goldfish repo contains goldfish policy
 go get github.com/caiyeon/goldfish
@@ -22,8 +20,7 @@ vault auth-enable approle
 
 # see the policy file for details
 vault policy-write goldfish $GOPATH/src/github.com/caiyeon/goldfish/vagrant/policies/goldfish.hcl
-vault write auth/approle/role/goldfish role_name=goldfish secret_id_ttl=5m token_ttl=480h \
-token_max_ttl=720h secret_id_num_uses=1 policies=default,goldfish
+vault write auth/approle/role/goldfish role_name=goldfish policies=default,goldfish secret_id_num_uses=1 secret_id_ttl=5m period=24h 
 vault write auth/approle/role/goldfish/role-id role_id=goldfish
 
 # initialize transit key. This is not strictly required but is proper procedure
@@ -44,7 +41,36 @@ vault write -f -wrap-ttl=20m -format=json auth/approle/role/goldfish/secret-id |
 ```
 
 ### 3. Deploy release version
-**These instructions are for v0.4.0 and above**
+**These instructions are for v0.5.0 and above**
+
+```bash
+# on the host, disable swap for security
+sudo swapoff -a
+# IMPORTANT: don't forget to also disable ssh access!
+
+# Download goldfish executable. Everything is packed inside.
+GOLDFISH_VERSION=v0.5.0
+curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
+
+# provision a deployment config file (see repo config/sample.hcl for a full list of params)
+cat <<EOF > config.hcl
+listener "tcp" {
+  address       = ":443" # listen on default https port
+  tls_cert_file = "path/to/cert"
+  tls_key_file  = "path/to/key"
+}
+vault {
+  address       = "https://vault.com:8200"
+}
+EOF
+
+# launch the server (detached from shell by nohup) [Optional: write as systemd service]
+# $VAULT_TOKEN is the wrapped token from step 2
+nohup sudo ./goldfish -config=config.hcl -token=$VAULT_TOKEN
+```
+
+---
+### Deprecated: Deploy release version v0.4.0 or v0.4.1
 
 ```bash
 # on the host, disable swap for security
@@ -78,25 +104,10 @@ nohup sudo ./goldfish -config=config.hcl -token=$VAULT_TOKEN
 
 ## Advanced: compile goldfish yourself
 
-It is highly recommended that you download the release versions. Master is not guaranteed to maintain the same deployment procedures, so your deploy script could break at any time. But if you must, compiling goldfish from source is easy too.
+It is highly recommended that you download the release versions. Master is **NOT** guaranteed to maintain the same deployment procedures, so your deploy script could break at any time.
 
-```bash
-go get github.com/caiyeon/goldfish
+But if you must, checkout `build.sh` in the repo.
 
-# the server executable can be easily cross-compiled
-env GOOS=linux GOARCH=amd64 go build -v github.com/caiyeon/goldfish
-
-# The static folder can be built and zipped up
-cd $GOPATH/src/github.com/caiyeon/goldfish/frontend
-
-# download node modules
-sudo npm install -g cross-env
-npm install
-npm run build
-
-# static files are generated in goldfish/public
-zip -r -X public.zip ../public
-```
 
 ---
 
