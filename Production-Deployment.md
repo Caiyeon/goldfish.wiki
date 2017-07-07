@@ -9,7 +9,7 @@ Steps:
 
 ### 1. Prepare vault (only needs to be done once)
 
-**As of v0.5.0, goldfish approle is recommended to be set periodic. See here for why**
+**As of v0.5.0, goldfish approle is recommended to be set periodic. See [here](https://github.com/Caiyeon/goldfish/wiki/FAQ#approle) for why**
 ```bash
 # goldfish repo contains goldfish policy
 go get github.com/caiyeon/goldfish
