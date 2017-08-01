@@ -23,7 +23,7 @@ secret_id_num_uses=1 secret_id_ttl=5m period=24h ttl=0 max_ttl=0
 
 vault write auth/approle/role/goldfish/role-id role_id=goldfish
 
-# production goldfish needs a generic secret endpoint to hot reload settings from. See Configuration page for details
+# production goldfish needs a generic secret endpoint. See Configuration page for details
 vault write secret/goldfish DefaultSecretPath="secret/" UserTransitKey="usertransit" \
 ServerTransitKey="goldfish" BulletinPath="secret/bulletins/"
 ```
