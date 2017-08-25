@@ -39,7 +39,7 @@ sudo swapoff -a
 # IMPORTANT: don't forget to also disable ssh access!
 
 # Download goldfish executable. Everything is packed inside.
-GOLDFISH_VERSION=v0.6.0
+GOLDFISH_VERSION=v0.7.0
 curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
 
 # provision a deployment config file (see repo config/sample.hcl for a full list of params)
