@@ -39,7 +39,7 @@ sudo swapoff -a
 # IMPORTANT: don't forget to also disable ssh access!
 
 # Download goldfish executable. Everything is packed inside.
-GOLDFISH_VERSION=v0.7.0
+GOLDFISH_VERSION=v0.7.3
 curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
 chmod a+x goldfish
 
