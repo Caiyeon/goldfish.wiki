@@ -13,7 +13,8 @@ A: There are many ways in which you can contribute:
 ---
 #### Vault token
 Q: Why does the secret ID have to be wrapped every time? If it's made constant with a higher use limit, the deployment would be easier!
-A: The app (goldfish) unwrapping the secret ID is referred to "pull mode" of AppRole, and is [highly recommended by HashiCorp](https://www.vaultproject.io/docs/auth/approle.html). Setting a secret ID to the app without wrapping (push mode) is deprecated.
+
+A: The app (goldfish) unwrapping the secret ID is referred to "pull mode" of AppRole, and is [highly recommended by HashiCorp](https://www.vaultproject.io/docs/auth/approle.html). Ideally, the deployment should be codified (using Terraform, Kubernetes, Swarm, etc.), and re-deployments should really be just a couple of buttons.
 
 ---
 #### Broken!
