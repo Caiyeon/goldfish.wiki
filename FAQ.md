@@ -7,15 +7,8 @@ Q: How can I contribute to this project?
 
 A: There are many ways in which you can contribute:
 1. Contribute to core project: fork the repo, make a change, submit pull request. If you have doubts on whether your change is desirable (big changes in particular), open an issue first.
-2. Suggest a vault workflow that is painfully manual at the moment. Goldfish exists to make vault management easier, so feel free to open an issue to ask if a particular workflow should be in scope.
-3. Spread the word! Why not help your colleagues save time too?
-4. Buy me a coffee! ☕️ 
-
----
-#### Config system
-Q: Why does the config system change so often? It's a hassle changing the deployment script every update!
-
-A: Goldfish receives over 100 commits a month, and is simply changing really fast. I apologize for the frequent changes, but I do consider you (the user) before I make a change to the deployment workflow. I only make changes to that workflow when I believe it will be worth the trouble, and will save everyone time in the long-run.
+2. Spread the word! Why not help your colleagues save time too?
+3. Buy me a coffee! ☕️ 
 
 ---
 #### Vault token
@@ -38,8 +31,7 @@ A: Hard deadlines will never be given to features. The Vault project itself - an
 #### Security
 Q: Why did you remove CSRF protection?
 
-A: CSRF protection is only useful if there are cookies involved. As of v0.5.0, goldfish uses entirely token-based authentication, and therefore does not need CSRF protection. The only way for the token-based auth to be compromised is if anyone else has access to the transit key, **AND** localStorage is somehow stolen. This does mean that your browser now holds your Vault token. However, your browser likely holds a lot more than just that (e.g. all your passwords in Chrome)
-
+A: CSRF protection is only useful if there are cookies involved. As of v0.5.0, goldfish uses entirely token-based authentication, and therefore does not need CSRF protection. The only way for the token-based auth to be compromised is if anyone else has access to the transit key, **AND** localStorage is somehow stolen. This does mean that your browser now holds your Vault token. However, your browser likely holds a lot more than just that (e.g. all your passwords in Chrome).
 
 ---
 #### Approle
