@@ -89,8 +89,6 @@ If goldfish's run-time configuration path has:
 * GithubRepo
 * GithubPoliciesPath
 
-Note: Currently, `GithubCurrentCommit` and `GithubTargetBranch` are not used.
-
 For an interactive example, go to the [live demo](https://vault-ui.io/#/requests), login with `goldfish` token, and go to the `Requests` page. Change to `Commit hash` type, and put in the sha-1 hash in the notification message. This is an old hash from goldfish repo that will give a good diff with the list of vault policies in the demo.
 
 To approve the entire set of changes, each admin puts in their unseal token just like a regular policy request. The only difference is that goldfish will change the entire set of policies at once. **Terraform for vault!**
