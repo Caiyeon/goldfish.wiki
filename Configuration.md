@@ -6,9 +6,11 @@
 
 
 ## Run-time configurations
-**Goldfish will read these settings every minute** from the `runtime_config` deployment config. If well-formed, goldfish will hot-reload the settings, and write back `Last Updated` field**
+**Goldfish will read these settings every minute** from the `runtime_config` deployment config. If well-formed, goldfish will hot-reload the settings, and write back `Last Updated` field.
 
 See the online demo for examples of these settings. Some are optional.
+
+---
 
 #### Basic [required]
 * `DefaultSecretPath`: the path that is loaded by default on Secrets page
@@ -19,9 +21,13 @@ See the online demo for examples of these settings. Some are optional.
 * `LastUpdated`: when goldfish loads configuration without error, it will try to update this with a timestamp
   * Because this can be overwritten by other operators, it should not be considered a source of truth - it's only a feedback as to whether your configuration was well formed or not
 
+---
+
 #### Slack integration [optional]
 * `SlackWebhook`: if a well-formed slack incoming webhook is placed here, new policy change requests will trigger the change ID to be sent to a specified channel. No secret details from the policy will be sent this way.
 * `SlackChannel`: a singular channel or user to notify. E.g. `@tonyc` or `#teamA`
+
+---
 
 #### GitHub integration [optional]
 * `GithubAccessToken`: for security reasons, either lock down the goldfish config path or create a technical github user with no write privileges to generate this access token. At minimum, this access token should be able to read the repo.
@@ -34,20 +40,19 @@ See the online demo for examples of these settings. Some are optional.
   * Only `.hcl` files will be scanned. Currently `.json` policy files are not supported. 
   * Overwriting default policy by having a `default.hcl` file is supported. However, if a file is called `root.hcl`, it will be ignored. _Why would you ever do that??_
 
-Note: Currently, `GithubCurrentCommit` and `GithubTargetBranch` are not used. They are draft properties for a branch and timeline restriction, which is not yet implemented. Right now, it is entirely up to unseal admins to check that the hash matches the correct branch, which they should anyway.
-
+---
 
 #### Transit encryption [Optional]
 * `ServerTransitKey`: the key in TransitBackend used to encrypt/decrypt user credentials. 
   * Control this tightly (preferably, only allow goldfish to access this)
 Goldfish can use transit encryption for user credentials
+
 ```bash
 vault mount transit
 vault write -f transit/keys/goldfish
 
 # tell goldfish to use this key by writing to runtime config 'ServerTransitKey'
-vault write secret/goldfish ServerTransitKey="goldfish" DefaultSecretPath="secret/" \
-TransitBackend="transit" UserTransitKey="usertransit" BulletinPath="secret/bulletins/"
-
-# goldfish will hot-reload runtime config every minute
+vault write secret/goldfish ServerTransitKey="goldfish" \
+DefaultSecretPath="secret/" TransitBackend="transit" \
+UserTransitKey="usertransit" BulletinPath="secret/bulletins/"
 ```
