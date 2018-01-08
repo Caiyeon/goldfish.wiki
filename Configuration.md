@@ -49,10 +49,12 @@ Goldfish can use transit encryption for user credentials
 
 ```bash
 vault mount transit
+
+# initialize the transit key
 vault write -f transit/keys/goldfish
 
-# tell goldfish to use this key by writing to runtime config 'ServerTransitKey'
-vault write secret/goldfish ServerTransitKey="goldfish" \
-DefaultSecretPath="secret/" TransitBackend="transit" \
-UserTransitKey="usertransit" BulletinPath="secret/bulletins/"
+# add key 'ServerTransitKey' to goldfish runtime settings
+vault write secret/goldfish ServerTransitKey="goldfish" # plus other existing key value pairs
+
+# goldfish will reload settings every minute and start using the key
 ```
