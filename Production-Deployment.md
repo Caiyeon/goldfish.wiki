@@ -25,11 +25,6 @@ vault write auth/approle/role/goldfish/role-id role_id=goldfish
 
 # production goldfish needs a generic secret endpoint. See Configuration page for details
 vault write secret/goldfish DefaultSecretPath="secret/" UserTransitKey="usertransit" BulletinPath="secret/bulletins/"
-
-# [optional] to enable transit encryption:
-# write key ServerTransitKey="goldfish" in the runtime settings (above)
-# and run the following line to initialize the key:
-vault write -f transit/keys/goldfish
 ```
 
 ### 2. Deploy goldfish binary
@@ -39,7 +34,7 @@ sudo swapoff -a
 # IMPORTANT: don't forget to also disable ssh access!
 
 # Download goldfish executable. Everything is packed inside.
-GOLDFISH_VERSION=v0.7.4
+GOLDFISH_VERSION=v0.8.0
 curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
 chmod a+x goldfish
 
@@ -80,4 +75,4 @@ For more details on launch configurations, [see here](https://github.com/Caiyeon
 
 For more details on run-time configurations, [see here](https://github.com/Caiyeon/goldfish/wiki/Configuration#run-time-configurations)
 
-For optional transit encryption and self-compiled goldfish, see here
+For optional transit encryption, [see here](https://github.com/Caiyeon/goldfish/wiki/Configuration#transit-encryption-optional)
