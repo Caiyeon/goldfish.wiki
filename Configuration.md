@@ -1,7 +1,7 @@
 ## Deploy-time configurations
 **These settings are not changeable after launch**
 
-* `-config`: path to the config file. [See this sample config for details](https://github.com/Caiyeon/goldfish/blob/master/config/sample.hcl)
+* `-config`: path to the config file. [See this sample config for details](https://github.com/Caiyeon/goldfish/blob/v0.8.0/config/sample.hcl)
 
 
 
