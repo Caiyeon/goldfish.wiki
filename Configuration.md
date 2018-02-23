@@ -1,9 +1,64 @@
+Goldfish takes configurations from two locations. One is a deploy-time `json` or `hcl` local file, which cannot be changed without a redeployment. The other is a vault generic secret path, from which Goldfish will read settings from and hot-reload as needed.
+
+
 ## Deploy-time configurations
-**These settings are not changeable after launch**
+When launching goldfish, provide a local file via `-config` arg.
 
-* `-config`: path to the config file. [See this sample config for details](https://github.com/Caiyeon/goldfish/blob/v0.8.0/config/sample.hcl)
+### Examples
+[See here for full details on all possible configurations](https://github.com/Caiyeon/goldfish/blob/v0.8.0/config/sample.hcl)
 
+Listening at port 8000 without TLS
+```ruby
+listener "tcp" {
+	address          = ":8000"
+	tls_disable      = 1
+}
+vault {
+	address         = "http://127.0.0.1:8200"
+	tls_skip_verify = 0
+	runtime_config  = "secret/goldfish"
+	approle_login   = "auth/approle/login"
+	approle_id      = "goldfish"
+}
+```
 
+Listening at port 443, with local certificate file
+```ruby
+listener "tcp" {
+	address          = ":443"
+	certificate "local" {
+		cert_file = "/path/to/certificate.cert"
+		key_file  = "/path/to/keyfile.pem"
+	}
+}
+vault {
+	address         = "http://127.0.0.1:8200"
+	tls_skip_verify = 0
+	runtime_config  = "secret/goldfish"
+	approle_login   = "auth/approle/login"
+	approle_id      = "goldfish"
+}
+```
+
+Listening at port 443, with a certificate fetched from Vault PKI backend
+```ruby
+listener "tcp" {
+	address          = ":443"
+	pki_certificate "pki" {
+		pki_path    = "pki/issue/<role_name>"
+		common_name = "goldfish.vault.service"
+	}
+}
+vault {
+	address         = "http://127.0.0.1:8200"
+	tls_skip_verify = 0
+	runtime_config  = "secret/goldfish"
+	approle_login   = "auth/approle/login"
+	approle_id      = "goldfish"
+}
+```
+
+---
 
 ## Run-time configurations
 **Goldfish will read these settings every minute** from the `runtime_config` deployment config. If well-formed, goldfish will hot-reload the settings, and write back `Last Updated` field.
