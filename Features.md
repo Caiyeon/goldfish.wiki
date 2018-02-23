@@ -1,7 +1,7 @@
 ## Features
 
 1. [Searching all tokens for a particular policy or display name](https://github.com/Caiyeon/goldfish/wiki/Features#searching-tokens)
-2. [Searching all policies for a substring or regex match](https://github.com/Caiyeon/goldfish/wiki/Features#searching-policies)
+2. [Searching all policies for capabilities on a particular path](https://github.com/Caiyeon/goldfish/wiki/Features#searching-policies)
 3. [Submitting a policy change request](https://github.com/Caiyeon/goldfish/wiki/Features#policy-change-requests)
    * [Slack integration](https://github.com/Caiyeon/goldfish/wiki/Features#slack-integration)
    * [Approving a policy change request](https://github.com/Caiyeon/goldfish/wiki/Features#approving-a-policy-change-request)
@@ -17,15 +17,14 @@ The logged in user needs policy: `vagrant/policies/user_admin.hcl`
 ![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Users.png)
 
 
+
 ## Searching policies
 
-You can search for a string or regex match to all policies' rules:
+You can search for all policies that can read/list/update/delete/sudo/deny against a secret path.
 
-The logged in user needs policy: `vagrant/policies/policies_admin.hcl`
+This functionality is identical to Vault's policy detection. Therefore, if a policy is able to read `secret/*`, searching for `secret/foo` will return this policy. Feel free to test this out in the public demo.
 
-![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Policies.png)
-
-Note: smart search is not yet implemented but is planned [here](https://github.com/Caiyeon/goldfish/issues/31)
+The user will need permissions to read and list all policies.
 
 
 
