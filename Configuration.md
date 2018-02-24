@@ -5,7 +5,7 @@ Goldfish takes configurations from two locations. One is a deploy-time `json` or
 When launching goldfish, provide a local file via `-config` arg.
 
 ### Examples
-[See here for full details on all possible configurations](https://github.com/Caiyeon/goldfish/blob/v0.8.0/config/sample.hcl)
+[See here for full details on all possible configurations](https://github.com/Caiyeon/goldfish/blob/v0.9.0/config/sample.hcl)
 
 Listening at port 8000 without TLS
 ```ruby
