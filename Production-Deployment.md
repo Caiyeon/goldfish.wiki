@@ -34,16 +34,22 @@ sudo swapoff -a
 # IMPORTANT: don't forget to also disable ssh access!
 
 # Download goldfish executable. Everything is packed inside.
-GOLDFISH_VERSION=v0.8.0
+GOLDFISH_VERSION=v0.9.0
 curl -L -o goldfish https://github.com/Caiyeon/goldfish/releases/download/$GOLDFISH_VERSION/goldfish-linux-amd64
 chmod a+x goldfish
+
+# Optionally check for integrity of file (you can find the SHA256 sum in the release notes for v0.9.0 and beyond)
+GOLDFISH_SHASUM=a716db6277afcac21a404b6155d0c52b1d633f27d39fba240aae4b9d67d70943
+echo "a716db6277afcac21a404b6155d0c52b1d633f27d39fba240aae4b9d67d70943 *goldfish-linux-amd64" | shasum -a 256 -c -
 
 # provision a deployment config file (see repo config/sample.hcl for a full list of params)
 cat <<EOF > config.hcl
 listener "tcp" {
   address       = ":443"         # listen on default https port
-  tls_cert_file = "path/to/cert"
-  tls_key_file  = "path/to/key"
+  certificate "local" {
+    cert_file = "/path/to/certificate.cert"
+    key_file  = "/path/to/keyfile.pem"
+  }
 }
 vault {
   address       = "https://vault.com:8200"
@@ -74,5 +80,3 @@ Insert the wrapping token to bootstrap goldfish. Upon success, goldfish is ready
 For more details on launch configurations, [see here](https://github.com/Caiyeon/goldfish/wiki/Configuration#deploy-time-configurations)
 
 For more details on run-time configurations, [see here](https://github.com/Caiyeon/goldfish/wiki/Configuration#run-time-configurations)
-
-For optional transit encryption, [see here](https://github.com/Caiyeon/goldfish/wiki/Configuration#transit-encryption-optional)
