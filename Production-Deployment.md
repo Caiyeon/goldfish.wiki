@@ -14,9 +14,9 @@ This part only needs to be done once
 # goldfish repo contains goldfish policy
 git clone https://github.com/Caiyeon/goldfish.git
 
-vault auth-enable approle
+vault auth enable approle
 
-vault policy-write goldfish goldfish/vagrant/policies/goldfish.hcl
+vault policy write goldfish goldfish/vagrant/policies/goldfish.hcl
 
 vault write auth/approle/role/goldfish role_name=goldfish policies=default,goldfish \
 secret_id_num_uses=1 secret_id_ttl=5m period=24h token_ttl=0 token_max_ttl=0
