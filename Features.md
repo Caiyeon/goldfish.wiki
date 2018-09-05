@@ -57,13 +57,11 @@ When the admin receives the change ID, through Slack or other means, he can view
 
 To do so, go to `Administration` -> `Requests` and enter in the change ID.
 
-![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Policy_request_view.png)
-
 To approve the request, click `Approve` and enter an unseal token. The unseal token will be vault-wrapped by goldfish, ensuring that as long as goldfish's memory is not compromised, no one can view it.
 
-The unseal token is wrapped with a 1 hour timeout. So other admins must enter their unseal tokens for this change ID within the hour of the first admin's approval.
+![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Policy_accept.png)
 
-![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Policy_request_approve.png)
+The unseal token is wrapped with a 1 hour timeout. So other admins must enter their unseal tokens for this change ID within the hour of the first admin's approval.
 
 Once the last required admin to form a quorum enters an unseal token, goldfish will:
 * Start a root token generation with a randomly generated OTP
@@ -71,8 +69,6 @@ Once the last required admin to form a quorum enters an unseal token, goldfish w
 * Use all unseal tokens for this particular root token generation
 * Using the root token, perform the policy change
 * Revoke the root token, and report success to the last admin
-
-![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Policy_request_success.png)
 
 Because of the nature of shamir's secret sharing algorithm, goldfish cannot verify if any unseal tokens were wrong. If any of the entered unseal tokens were wrong, goldfish will purge all unseal tokens for this particular change ID and reset the progress so that admins can approve again.
 
@@ -92,7 +88,6 @@ For an interactive example, go to the [live demo](https://vault-ui.io/#/requests
 
 To approve the entire set of changes, each admin puts in their unseal token just like a regular policy request. The only difference is that goldfish will change the entire set of policies at once. **Terraform for vault!**
 
-![Screenshot](https://raw.githubusercontent.com/Caiyeon/goldfish/master/screenshots/Policy_request_github.png)
 
 
 
